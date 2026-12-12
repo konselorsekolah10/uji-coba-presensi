@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Uji Coba Presensi — SMA Negeri 10 Bekasi</title>
+<style>
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:#f8f7f4;color:#1f2937;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:480px;margin:0 auto;padding:16px 14px 104px}
+.card{background:#fff;border:1px solid #e7e5e4;border-radius:18px;padding:18px;box-shadow:0 4px 18px rgba(15,23,42,.05)}
+.title{margin:0;font-size:20px;font-weight:800;color:#1c1917;text-align:center}
+.sub{margin:4px 0 14px;font-size:12px;color:#78716c;text-align:center}
+.simbar{background:#fef3c7;border:1.5px solid #f59e0b;color:#78350f;padding:10px 12px;border-radius:12px;font-size:11px;font-weight:700;margin-bottom:12px;line-height:1.45}
+.err{background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;padding:10px 12px;border-radius:12px;font-size:12px;font-weight:600;margin-bottom:12px;display:none}
+label{display:block;font-size:11px;font-weight:700;color:#57534e;margin:10px 0 5px;text-transform:uppercase;letter-spacing:.4px}
+input,select{width:100%;padding:11px 12px;border:1.5px solid #d6d3d1;border-radius:12px;font-size:14px;background:#fafaf9;color:#1c1917;outline:none}
+input:focus,select:focus{border-color:#d97706;background:#fff}
+.btn{width:100%;padding:13px;border:0;border-radius:13px;font-size:14px;font-weight:800;cursor:pointer;margin-top:14px;background:#1c1917;color:#fbbf24}
+.btn:disabled{opacity:.6}
+.hdr{position:sticky;top:0;z-index:20;background:#1c1917;color:#fff;padding:12px 14px}
+.hdr-in{max-width:480px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;background:#fbbf24;color:#1c1917;font-size:11px;font-weight:800}
+.btn-out{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid6{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:12px 0;text-align:center}
+.stat{padding:7px 4px;border-radius:10px;border:1px solid #e7e5e4;background:#fafaf9}
+.stat b{display:block;font-size:15px}
+.stat span{font-size:10px;font-weight:700;color:#78716c}
+.acts{display:flex;gap:8px;margin-bottom:10px}
+.btn-h{flex:1;padding:10px;border:0;border-radius:11px;background:#d97706;color:#fff;font-size:12px;font-weight:800;cursor:pointer}
+.btn-r{padding:10px 14px;border:1px solid #d6d3d1;border-radius:11px;background:#fff;color:#57534e;font-size:12px;font-weight:700;cursor:pointer}
+.mcard{background:#fff;border:1px solid #e7e5e4;border-radius:14px;padding:12px;margin-top:9px}
+.mname{font-size:13px;font-weight:800;color:#1c1917}
+.mmeta{font-size:11px;color:#78716c;margin:2px 0 9px}
+.strow{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.stb{padding:9px 0;border-radius:10px;border:1.5px solid #e7e5e4;background:#fafaf9;color:#57534e;font-size:12px;font-weight:800;cursor:pointer}
+.stb.on-H{background:#1c1917;color:#fbbf24;border-color:#1c1917}
+.stb.on-S{background:#0284c7;color:#fff;border-color:#0284c7}
+.stb.on-I{background:#d97706;color:#fff;border-color:#d97706}
+.stb.on-A{background:#dc2626;color:#fff;border-color:#dc2626}
+.stb.on-D{background:#0d9488;color:#fff;border-color:#0d9488}
+.stb.on-T{background:#7c3aed;color:#fff;border-color:#7c3aed}
+.foot{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid #e7e5e4;padding:11px 14px;z-index:25}
+.foot-in{max-width:480px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.btn-save{padding:11px 18px;border:0;border-radius:12px;background:#1c1917;color:#fbbf24;font-size:13px;font-weight:800;cursor:pointer}
+.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:#1c1917;color:#fff;padding:10px 16px;border-radius:12px;font-size:12px;font-weight:700;max-width:92vw;text-align:center;z-index:40;display:none}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div id="v-login" class="wrap" style="padding-top:28px">
+  <div class="card">
+    <h1 class="title" id="l-title">PRESENSI KELAS</h1>
+    <p class="sub" id="l-sub">SMA Negeri 10 Bekasi • TP 2026/2027</p>
+    <div id="l-sim" class="simbar hide">MODE UJI COBA / SIMULASI — Login &amp; simpan presensi hanya berjalan di HP Anda dan TIDAK masuk ke Google Drive.</div>
+    <div id="l-err" class="err"></div>
+    <form id="f-login">
+      <label>Pilih Kelas</label>
+      <select id="f-kls" required><option value="">Memuat daftar kelas...</option></select>
+      <label>NISN atau Nama Sekretaris</label>
+      <input id="f-id" type="text" required placeholder="Ketik NISN atau nama Anda...">
+      <label>PIN Akses (6 Digit)</label>
+      <input id="f-pin" type="password" inputmode="numeric" required placeholder="Masukkan PIN dari Guru BK...">
+      <button id="f-btn" type="submit" class="btn">Buka Presensi Kelas Saya</button>
+    </form>
+    <p class="sub" style="margin:14px 0 0;font-size:10px">&copy; <span id="yr-now"></span> &bull; PUSDAKA by onnino.</p>
+  </div>
+</div>
+<div id="v-app" class="hide">
+  <div class="hdr"><div class="hdr-in">
+    <div><span id="h-kls" class="pill">KELAS -</span> <span id="h-ta" style="font-size:11px;color:#d6d3d1"></span><div id="h-ptg" style="font-size:12px;font-weight:700;margin-top:4px"></div></div>
+    <button type="button" class="btn-out" onclick="keluar()">Keluar</button>
+  </div></div>
+  <div id="p-sim" class="simbar hide" style="border-radius:0;margin:0;text-align:center">MODE UJI COBA / SIMULASI — Data tidak disimpan ke Google Drive.</div>
+  <div class="wrap">
+    <div class="card" style="padding:14px">
+      <div class="grid2">
+        <div><label style="margin-top:0">Bulan</label><select id="p-bln" onchange="gantiBulan(this.value)"><option value="JULI">JULI</option><option value="AGUSTUS">AGUSTUS</option><option value="SEPTEMBER">SEPTEMBER</option><option value="OKTOBER">OKTOBER</option><option value="NOVEMBER">NOVEMBER</option><option value="DESEMBER">DESEMBER</option><option value="JANUARI">JANUARI</option><option value="FEBRUARI">FEBRUARI</option><option value="MARET">MARET</option><option value="APRIL">APRIL</option><option value="MEI">MEI</option><option value="JUNI">JUNI</option></select></div>
+        <div><label style="margin-top:0">Tanggal</label><select id="p-tgl" onchange="gantiTgl(this.value)"></select></div>
+      </div>
+      <div id="p-lock" class="simbar hide" style="margin:10px 0 0"></div>
+      <div class="grid6"><div class="stat"><span>H</span><b id="c-H">0</b></div><div class="stat"><span>S</span><b id="c-S">0</b></div><div class="stat"><span>I</span><b id="c-I">0</b></div><div class="stat"><span>A</span><b id="c-A">0</b></div><div class="stat"><span>D</span><b id="c-D">0</b></div><div class="stat"><span>T</span><b id="c-T">0</b></div></div>
+      <div class="acts"><button type="button" id="b-allh" class="btn-h" onclick="semuaHadir()">Semua Hadir (H)</button><button type="button" id="b-rst" class="btn-r" onclick="resetHari()">Reset</button></div>
+      <input id="p-q" type="text" oninput="renderCards()" placeholder="Cari nama teman sekelas...">
+    </div>
+    <div id="p-list"></div>
+  </div>
+  <div class="foot"><div class="foot-in"><div id="p-meta" style="font-size:12px;font-weight:700;color:#57534e">0 murid</div><button type="button" id="b-save" class="btn-save" onclick="simpan()">Simpan Presensi</button></div></div>
+</div>
+<div id="toast" class="toast"></div>
+<script>
+const CFG = {"apiUrl":"https://script.google.com/macros/s/AKfycbwuhZKn3whuiPJwVbmi-gVv1L9TPhiKa-Gehj5za5G1-LImes_c2PbyVGN8ISx6XxjF/exec","simulasi":true,"presetKelas":"","sekolah":"SMA Negeri 10 Bekasi","tahunAjaran":"2026/2027"};
+const ST = { petugas:null, pin:"", bln:"", tgl:new Date().getDate(), todayDay:new Date().getDate(), todayMonth:"", batasHari:3, rows:[], simulasi:Boolean(CFG.simulasi) };
+const qs = new URLSearchParams(location.search);
+if(qs.get("simulasi")==="1") ST.simulasi=true;
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.style.display="block";clearTimeout(window._tt);window._tt=setTimeout(()=>t.style.display="none",3400);}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+async function callApi(action, payload){
+  const res = await fetch(CFG.apiUrl, { method:"POST", credentials:"omit", redirect:"follow", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({action:action,payload:payload||{}}) });
+  const txt = await res.text();
+  try { return JSON.parse(txt); } catch(e){ throw new Error("Respons server bukan JSON. Pastikan Web App di-deploy: Jalankan sebagai Saya & Akses Siapa saja."); }
+}
+function maxHari(b){return {SEPTEMBER:30,NOVEMBER:30,APRIL:30,JUNI:30,FEBRUARI:29}[b]||31;}
+function blnNow(){const m=["JANUARI","FEBRUARI","MARET","APRIL","MEI","JUNI","JULI","AGUSTUS","SEPTEMBER","OKTOBER","NOVEMBER","DESEMBER"];return m[new Date().getMonth()]||"JULI";}
+function cekKunci(){
+  if(ST.simulasi) return {locked:false,reason:""};
+  if(ST.batasHari<=0) return {locked:false,reason:""};
+  if(ST.bln!==ST.todayMonth) return {locked:true,reason:"Terkunci: Hanya bulan "+ST.todayMonth+" yang dapat diisi."};
+  if(ST.tgl>ST.todayDay || (ST.todayDay-ST.tgl)>=ST.batasHari){const mn=Math.max(1,ST.todayDay-ST.batasHari+1);return {locked:true,reason:"Terkunci Guru BK: hanya tgl "+mn+"-"+ST.todayDay+" "+ST.todayMonth};}
+  return {locked:false,reason:""};
+}
+const _yr=document.getElementById("yr-now");if(_yr)_yr.textContent=new Date().getFullYear();
+async function init(){
+  if(ST.simulasi){document.getElementById("l-title").textContent="UJI COBA PRESENSI";document.getElementById("l-sim").classList.remove("hide");}
+  const sel=document.getElementById("f-kls");
+  try{
+    const r=await callApi("getPortalInfo",{});
+    if(r && r.status==="success"){
+      if(r.namaSekolah) document.getElementById("l-sub").textContent=r.namaSekolah+" • TP "+(r.tahunAjaran||CFG.tahunAjaran);
+      const list=r.kelasAktifList||[];
+      if(!list.length){sel.innerHTML="<option value=\"\">Belum ada Sekretaris Kelas aktif</option>";}
+      else{sel.innerHTML="<option value=\"\">-- Pilih Kelas --</option>"+list.map(k=>"<option value=\""+esc(k)+"\">Kelas "+esc(k)+"</option>").join("");const pk=qs.get("kelas")||CFG.presetKelas;if(pk && list.includes(pk)) sel.value=pk;}
+    } else { sel.innerHTML="<option value=\"\">Gagal memuat kelas</option>"; }
+  }catch(e){
+    const eb=document.getElementById("l-err");eb.textContent=e.message;eb.style.display="block";sel.innerHTML="<option value=\"\">Gagal konek server</option>";
+  }
+}
+document.getElementById("f-login").addEventListener("submit", async function(ev){
+  ev.preventDefault();
+  const eb=document.getElementById("l-err");eb.style.display="none";
+  const btn=document.getElementById("f-btn");btn.disabled=true;btn.textContent="Memverifikasi...";
+  try{
+    const pin=document.getElementById("f-pin").value.trim();
+    const r=await callApi("loginSekretaris",{kelas:document.getElementById("f-kls").value,identitas:document.getElementById("f-id").value.trim(),pin:pin,bulan:blnNow(),simulasi:ST.simulasi});
+    btn.disabled=false;btn.textContent="Buka Presensi Kelas Saya";
+    if(!r || r.status!=="success"){eb.textContent=(r&&r.message)||"Login ditolak.";eb.style.display="block";return;}
+    ST.petugas=r.petugas;ST.pin=pin;ST.bln=r.bulan||blnNow();ST.todayDay=Number(r.todayDay||new Date().getDate());ST.todayMonth=r.todayMonth||blnNow();ST.tgl=ST.todayDay;ST.batasHari=Number(r.batasHari!==undefined?r.batasHari:3);ST.rows=r.rows||[];
+    document.getElementById("v-login").classList.add("hide");document.getElementById("v-app").classList.remove("hide");
+    document.getElementById("h-kls").textContent="KELAS "+ST.petugas.kelas+(ST.simulasi?" • SIMULASI":"");
+    document.getElementById("h-ta").textContent=r.tahunAjaran||CFG.tahunAjaran;
+    document.getElementById("h-ptg").textContent=(ST.petugas.catatan||"Sekretaris")+": "+ST.petugas.nama;
+    document.getElementById("p-sim").classList.toggle("hide",!ST.simulasi);
+    document.getElementById("b-save").textContent=ST.simulasi?"Simpan (Simulasi)":"Simpan Presensi";
+    document.getElementById("p-bln").value=ST.bln;isiTgl();renderCards();
+  }catch(e){btn.disabled=false;btn.textContent="Buka Presensi Kelas Saya";eb.textContent=e.message;eb.style.display="block";}
+});
+function isiTgl(){const mx=maxHari(ST.bln);if(ST.tgl>mx)ST.tgl=mx;let h="";for(let d=1;d<=mx;d++)h+="<option value=\""+d+"\""+(d===ST.tgl?" selected":"")+">Tgl "+d+"</option>";document.getElementById("p-tgl").innerHTML=h;}
+function gantiTgl(v){ST.tgl=parseInt(v,10)||1;renderCards();}
+async function gantiBulan(b){ST.bln=b;isiTgl();document.getElementById("p-list").innerHTML="<p class=\"sub\">Memuat bulan "+esc(b)+"...</p>";try{const r=await callApi("muatBulan",{kelas:ST.petugas.kelas,petugasId:ST.petugas.id,pin:ST.pin,bulan:b,simulasi:ST.simulasi});if(r&&r.status==="success"){ST.rows=r.rows||[];renderCards();}else toast((r&&r.message)||"Gagal muat bulan.");}catch(e){toast(e.message);}}
+function setSt(idx,code){if(cekKunci().locked){toast("Tanggal terkunci Guru BK.");return;}const r=ST.rows[idx];if(!r)return;if(!r.days)r.days={};if(r.days[ST.tgl]===code)delete r.days[ST.tgl];else r.days[ST.tgl]=code;renderCards();}
+function semuaHadir(){if(cekKunci().locked){toast("Tanggal terkunci Guru BK.");return;}ST.rows.forEach(r=>{if(!r.days)r.days={};if(!r.days[ST.tgl])r.days[ST.tgl]="H";});renderCards();}
+function resetHari(){if(cekKunci().locked){toast("Tanggal terkunci Guru BK.");return;}ST.rows.forEach(r=>{if(r.days)delete r.days[ST.tgl];});renderCards();}
+function renderCards(){
+  const lk=cekKunci();const lb=document.getElementById("p-lock");lb.textContent=lk.reason;lb.classList.toggle("hide",!lk.locked);
+  document.getElementById("b-allh").disabled=lk.locked;document.getElementById("b-rst").disabled=lk.locked;document.getElementById("b-save").disabled=lk.locked;
+  const cnt={H:0,S:0,I:0,A:0,D:0,T:0};let filled=0;
+  ST.rows.forEach(r=>{const c=(r.days&&r.days[ST.tgl])||"";if(cnt[c]!==undefined){cnt[c]++;filled++;}});
+  ["H","S","I","A","D","T"].forEach(k=>document.getElementById("c-"+k).textContent=cnt[k]);
+  document.getElementById("p-meta").textContent=filled+" / "+ST.rows.length+" murid terisi (Tgl "+ST.tgl+" "+ST.bln+")";
+  const q=(document.getElementById("p-q").value||"").toLowerCase().trim();
+  const box=document.getElementById("p-list");
+  let out="";
+  ST.rows.forEach((r,i)=>{
+    if(q && !(r.nama+" "+r.nisn).toLowerCase().includes(q)) return;
+    const cur=(r.days&&r.days[ST.tgl])||"";
+    const btns=["H","S","I","A","D","T"].map(c=>"<button type=\"button\" class=\"stb "+(cur===c?"on-"+c:"")+"\" onclick=\"setSt("+i+",'"+c+"')\">"+c+"</button>").join("");
+    out+="<div class=\"mcard\"><div class=\"mname\">"+(i+1)+". "+esc(r.nama)+"</div><div class=\"mmeta\">NISN: "+esc(r.nisn||"-")+"</div><div class=\"strow\">"+btns+"</div></div>";
+  });
+  box.innerHTML=out||"<p class=\"sub\" style=\"margin-top:18px\">Tidak ada murid cocok.</p>";
+}
+async function simpan(){
+  if(cekKunci().locked){toast("Tanggal terkunci Guru BK.");return;}
+  const btn=document.getElementById("b-save");btn.disabled=true;btn.textContent="Menyimpan...";
+  const entries=ST.rows.map(r=>({rowSheet:r.rowSheet,status:(r.days&&r.days[ST.tgl])||""}));
+  if(ST.simulasi){setTimeout(()=>{btn.disabled=false;btn.textContent="Simpan (Simulasi)";toast("[SIMULASI BERHASIL] Data Tgl "+ST.tgl+" "+ST.bln+" diuji tanpa masuk Google Drive.");},300);return;}
+  try{
+    const r=await callApi("simpanPresensi",{kelas:ST.petugas.kelas,petugasId:ST.petugas.id,pin:ST.pin,bulan:ST.bln,day:ST.tgl,entries:entries,simulasi:false});
+    btn.disabled=false;btn.textContent="Simpan Presensi";
+    if(r&&r.status==="success"){if(Array.isArray(r.rows))ST.rows=r.rows;renderCards();toast(r.message);}else toast((r&&r.message)||"Gagal simpan.");
+  }catch(e){btn.disabled=false;btn.textContent="Simpan Presensi";toast(e.message);}
+}
+function keluar(){ST.petugas=null;ST.pin="";ST.rows=[];document.getElementById("f-pin").value="";document.getElementById("v-app").classList.add("hide");document.getElementById("v-login").classList.remove("hide");}
+init();
+</script>
+</body>
+</html>
